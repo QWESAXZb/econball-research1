@@ -4,7 +4,8 @@ Econometric studies of football player market values.
 
 ## Study 1 — English player premium
 
-📄 **Read the report: [reports/study1_english_premium.md](reports/study1_english_premium.md)**
+📄 **Read the report: [reports/study1_english_premium.md](reports/study1_english_premium.md)** ·
+[PDF version](reports/study1_english_premium.pdf)
 
 **Question:** Do English players carry a market-value premium on Transfermarkt after
 controlling for age, position, performance, club and season?
