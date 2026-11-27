@@ -25,7 +25,7 @@ Status:
 |---|---|
 | Who is a PL player | Has a Transfermarkt valuation recorded while at a club that **played PL games that season** (from `games`). Not `player_club_domestic_competition_id`, which is a fixed per-club label that wrongly tags ~30% of Championship-season valuations as GB1 |
 | Age | Aged 30 or under at the valuation date |
-| Playing time | At least **500 PL minutes** in the season, the same threshold for every player |
+| Playing time | At least **500 PL minutes** in the season, the same threshold for every player. A lower threshold for young English players was considered and rejected: choosing the sample by nationality (the variable being tested) would bias *b*. Instead, an English × young (≤23) interaction tests whether young English players are discounted differently (they are not: −7.8% vs −8.3%) |
 | Performance timing | **This season's** performance (same season as the valuations) |
 | Who is English | `country_of_citizenship == "England"` (Transfermarkt's first-listed citizenship; birthplace ignored) |
 | Unit of observation | Player-season: average of that season's valuations (fall back to last valuation if averaging isn't possible) |
