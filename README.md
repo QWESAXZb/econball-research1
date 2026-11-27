@@ -7,8 +7,11 @@ Econometric studies of football player market values.
 **Question:** Do English players carry a market-value premium on Transfermarkt after
 controlling for age, position, performance, club and season?
 
-Status: exploration done (`notebooks/01_explore.ipynb`). Sample decisions made
-(below). Next: obtain match ratings.
+Status:
+1. `notebooks/01_explore.ipynb`: data exploration ✔
+2. `notebooks/02_link_fpl.ipynb`: FPL ↔ Transfermarkt player linking ✔ (99.99% of FPL minutes linked;
+   lookup tables in `data/clean/fpl_tm_*_map.csv`)
+3. Next: build the player-season panel (average valuation, BPS and other controls).
 
 ### Sample decisions (decided 2026-11-28)
 
@@ -18,8 +21,8 @@ Status: exploration done (`notebooks/01_explore.ipynb`). Sample decisions made
 | Age | Aged 30 or under at the valuation date |
 | Who is English | `country_of_citizenship == "England"` (Transfermarkt's first-listed citizenship; birthplace ignored) |
 | Unit of observation | Player-season: average of that season's valuations (fall back to last valuation if averaging isn't possible) |
-| Seasons | 2012/13 onward, matching the coverage of `appearances` |
-| Performance controls | Average match rating (SofaScore or a similar source) as the main measure, plus minutes and goals + assists |
+| Seasons | **Main:** 2016/17–2025/26 (FPL coverage). **Robustness:** 2012/13 onward with Transfermarkt-only controls |
+| Performance controls | Average FPL **BPS** (Bonus Points System, an Opta-based per-match score that includes defensive actions) as the rating, plus minutes, starts, goals + assists, clean sheets |
 
 Season = the year a season starts (Aug 2023–May 2024 → 2023).
 
@@ -34,10 +37,10 @@ English dummy + age + age² + performance (rating, minutes, goals + assists)
   judged on goals against strikers.
 - The coefficient on English, *b*, gives the premium: about 100 × (e^b − 1) %.
 
-### Open issues
-- No downloadable historical archive of SofaScore/WhoScored ratings exists. They would have
-  to be scraped and matched to Transfermarkt player IDs by name and date of birth.
-  Check the source's terms of use before scraping.
+### Why not SofaScore ratings
+SofaScore's terms (sections 2.6, 2.8, 2.9) forbid scraping and copying their database without
+express consent, and no licensed download exists. FBref lost its Opta advanced stats in Jan 2026.
+FPL BPS was chosen as the legally usable per-match rating instead.
 
 ## Data
 
@@ -52,6 +55,26 @@ English dummy + age + age² + performance (rating, minutes, goals + assists)
 
 **Coverage caveat:** the upstream pipeline was paused in mid-July 2026. Valuations run
 to about 2026-06-12 and appearances to 2026-06-28. The 2026/27 season is not covered.
+
+### Fantasy Premier League match data
+
+| | |
+|---|---|
+| Source | FPL Historical Dataset by Vaastav Anand — https://github.com/vaastav/Fantasy-Premier-League |
+| Files | `data/<season>/gws/merged_gw.csv`, `data/<season>/players_raw.csv` for 2016-17 … 2025-26, plus `data/master_team_list.csv` |
+| Downloaded | 2026-11-28, into `data/raw/fpl/<season>/` |
+| Licence | Repo code is MIT. The author notes the data itself belongs to fantasy.premierleague.com and understat.com. Used here for non-commercial research. Raw files are not redistributed. |
+
+Cite as: Anand, V. *FPL Historical Dataset*. https://github.com/vaastav/Fantasy-Premier-League
+
+To re-download one season (repeat for each):
+
+```bash
+B=https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/master/data
+mkdir -p data/raw/fpl/2023-24
+curl -L -o data/raw/fpl/2023-24/merged_gw.csv $B/2023-24/gws/merged_gw.csv
+curl -L -o data/raw/fpl/2023-24/players_raw.csv $B/2023-24/players_raw.csv
+```
 
 Raw files live in `data/raw/` and are **not** tracked in git because of their size.
 To rebuild them:

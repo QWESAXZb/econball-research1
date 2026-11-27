@@ -1,0 +1,201 @@
+season,fpl_team_id,fpl_team,club_id,tm_club,fixtures_supporting
+2016,3,Burnley,1132,Burnley FC,38
+2022,14,Man Utd,985,Manchester United,38
+2022,1,Arsenal,11,Arsenal FC,38
+2022,2,Aston Villa,405,Aston Villa,38
+2022,4,Brentford,1148,Brentford FC,38
+2022,5,Brighton,1237,Brighton & Hove Albion,38
+2022,6,Chelsea,631,Chelsea FC,38
+2022,12,Liverpool,31,Liverpool FC,38
+2022,13,Man City,281,Manchester City,38
+2022,16,Nott'm Forest,703,Nottingham Forest,38
+2022,17,Southampton,180,Southampton FC,38
+2022,20,Wolves,543,Wolverhampton Wanderers,38
+2023,6,Burnley,1132,Burnley FC,38
+2023,1,Arsenal,11,Arsenal FC,38
+2023,3,Bournemouth,989,AFC Bournemouth,38
+2023,5,Brighton,1237,Brighton & Hove Albion,38
+2023,9,Everton,29,Everton FC,38
+2023,15,Newcastle,762,Newcastle United,38
+2023,17,Sheffield Utd,350,Sheffield United,38
+2023,4,Brentford,1148,Brentford FC,38
+2023,7,Chelsea,631,Chelsea FC,38
+2023,14,Man Utd,985,Manchester United,38
+2023,2,Aston Villa,405,Aston Villa,38
+2022,19,West Ham,379,West Ham United,38
+2022,18,Spurs,148,Tottenham Hotspur,38
+2023,10,Fulham,931,Fulham FC,38
+2022,15,Newcastle,762,Newcastle United,38
+2021,9,Leicester,1003,Leicester City,38
+2021,15,Norwich,1123,Norwich City,38
+2021,18,Watford,1010,Watford FC,38
+2021,14,Newcastle,762,Newcastle United,38
+2021,17,Spurs,148,Tottenham Hotspur,38
+2021,2,Aston Villa,405,Aston Villa,38
+2021,4,Brighton,1237,Brighton & Hove Albion,38
+2021,7,Crystal Palace,873,Crystal Palace,38
+2021,10,Leeds,399,Leeds United,38
+2021,11,Liverpool,31,Liverpool FC,38
+2021,12,Man City,281,Manchester City,38
+2021,20,Wolves,543,Wolverhampton Wanderers,38
+2021,1,Arsenal,11,Arsenal FC,38
+2021,16,Southampton,180,Southampton FC,38
+2021,19,West Ham,379,West Ham United,38
+2022,7,Crystal Palace,873,Crystal Palace,38
+2022,3,Bournemouth,989,AFC Bournemouth,38
+2022,8,Everton,29,Everton FC,38
+2022,9,Fulham,931,Fulham FC,38
+2022,11,Leeds,399,Leeds United,38
+2022,10,Leicester,1003,Leicester City,38
+2023,8,Crystal Palace,873,Crystal Palace,38
+2023,11,Liverpool,31,Liverpool FC,38
+2021,6,Chelsea,631,Chelsea FC,38
+2024,18,Spurs,148,Tottenham Hotspur,38
+2025,12,Liverpool,31,Liverpool FC,38
+2025,2,Aston Villa,405,Aston Villa,38
+2025,6,Brighton,1237,Brighton & Hove Albion,38
+2025,16,Nott'm Forest,703,Nottingham Forest,38
+2025,17,Sunderland,289,Sunderland AFC,38
+2025,18,Spurs,148,Tottenham Hotspur,38
+2025,20,Wolves,543,Wolverhampton Wanderers,38
+2025,7,Chelsea,631,Chelsea FC,38
+2025,14,Man Utd,985,Manchester United,38
+2025,11,Leeds,399,Leeds United,38
+2025,1,Arsenal,11,Arsenal FC,38
+2025,4,Bournemouth,989,AFC Bournemouth,38
+2025,5,Brentford,1148,Brentford FC,38
+2025,3,Burnley,1132,Burnley FC,38
+2025,8,Crystal Palace,873,Crystal Palace,38
+2025,9,Everton,29,Everton FC,38
+2025,10,Fulham,931,Fulham FC,38
+2025,13,Man City,281,Manchester City,38
+2025,15,Newcastle,762,Newcastle United,38
+2025,19,West Ham,379,West Ham United,38
+2016,5,Crystal Palace,873,Crystal Palace,38
+2024,20,Wolves,543,Wolverhampton Wanderers,38
+2024,17,Southampton,180,Southampton FC,38
+2023,12,Luton,1031,Luton Town,38
+2024,13,Man City,281,Manchester City,38
+2023,13,Man City,281,Manchester City,38
+2023,16,Nott'm Forest,703,Nottingham Forest,38
+2023,18,Spurs,148,Tottenham Hotspur,38
+2023,19,West Ham,379,West Ham United,38
+2023,20,Wolves,543,Wolverhampton Wanderers,38
+2024,14,Man Utd,985,Manchester United,38
+2024,1,Arsenal,11,Arsenal FC,38
+2024,8,Everton,29,Everton FC,38
+2024,10,Ipswich,677,Ipswich Town,38
+2024,15,Newcastle,762,Newcastle United,38
+2024,16,Nott'm Forest,703,Nottingham Forest,38
+2024,19,West Ham,379,West Ham United,38
+2024,4,Brentford,1148,Brentford FC,38
+2024,6,Chelsea,631,Chelsea FC,38
+2024,11,Leicester,1003,Leicester City,38
+2024,2,Aston Villa,405,Aston Villa,38
+2024,3,Bournemouth,989,AFC Bournemouth,38
+2024,5,Brighton,1237,Brighton & Hove Albion,38
+2024,7,Crystal Palace,873,Crystal Palace,38
+2024,9,Fulham,931,Fulham FC,38
+2024,12,Liverpool,31,Liverpool FC,38
+2021,8,Everton,29,Everton FC,38
+2021,13,Man Utd,985,Manchester United,38
+2021,5,Burnley,1132,Burnley FC,38
+2017,17,Spurs,148,Tottenham Hotspur,38
+2017,19,West Brom,984,West Bromwich Albion,38
+2017,12,Man Utd,985,Manchester United,38
+2017,13,Newcastle,762,Newcastle United,38
+2017,2,Bournemouth,989,AFC Bournemouth,38
+2017,4,Burnley,1132,Burnley FC,38
+2017,9,Leicester,1003,Leicester City,38
+2017,10,Liverpool,31,Liverpool FC,38
+2017,15,Stoke,512,Stoke City,38
+2017,16,Swansea,2288,Swansea City,38
+2017,8,Huddersfield,1110,Huddersfield Town,38
+2017,11,Man City,281,Manchester City,38
+2018,3,Brighton,1237,Brighton & Hove Albion,38
+2017,20,West Ham,379,West Ham United,38
+2018,1,Arsenal,11,Arsenal FC,38
+2018,2,Bournemouth,989,AFC Bournemouth,38
+2018,9,Fulham,931,Fulham FC,38
+2018,10,Huddersfield,1110,Huddersfield Town,38
+2018,12,Liverpool,31,Liverpool FC,38
+2018,14,Man Utd,985,Manchester United,38
+2018,15,Newcastle,762,Newcastle United,38
+2021,3,Brentford,1148,Brentford FC,38
+2018,18,Watford,1010,Watford FC,38
+2017,18,Watford,1010,Watford FC,38
+2017,14,Southampton,180,Southampton FC,38
+2017,7,Everton,29,Everton FC,38
+2017,6,Crystal Palace,873,Crystal Palace,38
+2016,6,Everton,29,Everton FC,38
+2016,7,Hull,3008,Hull City,38
+2016,10,Man City,281,Manchester City,38
+2016,12,Middlesbrough,641,Middlesbrough FC,38
+2016,13,Southampton,180,Southampton FC,38
+2016,1,Arsenal,11,Arsenal FC,38
+2016,2,Bournemouth,989,AFC Bournemouth,38
+2016,4,Chelsea,631,Chelsea FC,38
+2016,11,Man Utd,985,Manchester United,38
+2016,8,Leicester,1003,Leicester City,38
+2016,14,Stoke,512,Stoke City,38
+2016,16,Swansea,2288,Swansea City,38
+2016,17,Spurs,148,Tottenham Hotspur,38
+2016,18,Watford,1010,Watford FC,38
+2016,19,West Brom,984,West Bromwich Albion,38
+2016,15,Sunderland,289,Sunderland AFC,38
+2016,20,West Ham,379,West Ham United,38
+2016,9,Liverpool,31,Liverpool FC,38
+2017,1,Arsenal,11,Arsenal FC,38
+2017,3,Brighton,1237,Brighton & Hove Albion,38
+2017,5,Chelsea,631,Chelsea FC,38
+2018,20,Wolves,543,Wolverhampton Wanderers,38
+2018,16,Southampton,180,Southampton FC,38
+2018,4,Burnley,1132,Burnley FC,38
+2019,15,Sheffield Utd,350,Sheffield United,38
+2019,20,Wolves,543,Wolverhampton Wanderers,38
+2018,5,Cardiff,603,Cardiff City,38
+2020,8,Fulham,931,Fulham FC,38
+2020,11,Liverpool,31,Liverpool FC,38
+2020,17,Spurs,148,Tottenham Hotspur,38
+2020,18,West Brom,984,West Bromwich Albion,38
+2020,19,West Ham,379,West Ham United,38
+2020,3,Brighton,1237,Brighton & Hove Albion,38
+2020,15,Sheffield Utd,350,Sheffield United,38
+2020,1,Arsenal,11,Arsenal FC,38
+2020,2,Aston Villa,405,Aston Villa,38
+2020,5,Chelsea,631,Chelsea FC,38
+2020,7,Everton,29,Everton FC,38
+2020,10,Leeds,399,Leeds United,38
+2020,9,Leicester,1003,Leicester City,38
+2020,13,Man Utd,985,Manchester United,38
+2020,14,Newcastle,762,Newcastle United,38
+2020,16,Southampton,180,Southampton FC,38
+2020,20,Wolves,543,Wolverhampton Wanderers,38
+2020,4,Burnley,1132,Burnley FC,38
+2020,12,Man City,281,Manchester City,38
+2019,16,Southampton,180,Southampton FC,38
+2020,6,Crystal Palace,873,Crystal Palace,38
+2019,14,Norwich,1123,Norwich City,38
+2019,5,Burnley,1132,Burnley FC,38
+2018,6,Chelsea,631,Chelsea FC,38
+2018,7,Crystal Palace,873,Crystal Palace,38
+2018,8,Everton,29,Everton FC,38
+2018,11,Leicester,1003,Leicester City,38
+2018,13,Man City,281,Manchester City,38
+2018,17,Spurs,148,Tottenham Hotspur,38
+2019,8,Everton,29,Everton FC,38
+2019,10,Liverpool,31,Liverpool FC,38
+2019,3,Bournemouth,989,AFC Bournemouth,38
+2018,19,West Ham,379,West Ham United,38
+2019,7,Crystal Palace,873,Crystal Palace,38
+2019,17,Spurs,148,Tottenham Hotspur,38
+2019,18,Watford,1010,Watford FC,38
+2019,19,West Ham,379,West Ham United,38
+2019,12,Man Utd,985,Manchester United,38
+2019,13,Newcastle,762,Newcastle United,38
+2019,2,Aston Villa,405,Aston Villa,38
+2019,4,Brighton,1237,Brighton & Hove Albion,38
+2019,9,Leicester,1003,Leicester City,38
+2019,6,Chelsea,631,Chelsea FC,38
+2019,1,Arsenal,11,Arsenal FC,37
+2019,11,Man City,281,Manchester City,37
