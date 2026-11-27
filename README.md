@@ -18,6 +18,11 @@ Status:
    players are valued **8.2% lower** (95% CI −13.4% to −2.7%, p = 0.004; N = 2,948) than comparable
    non-English players. The discount holds in every robustness check (−6% to −14%). Tables are in
    `reports/04_*.csv`, and the chart is `figures/04_english_premium_robustness.png`.
+   **Caps:** adding log(international caps + 1) shrinks the discount to about 0% (−0.2% on complete
+   cases, −0.9% with blanks as 0). English players have far fewer caps (median 11 vs 36), so the discount
+   looks like an international-profile gap. Caveats: caps is a 2026 snapshot (it includes caps earned
+   after the valuation), and it is partly caused by being English (a bad control). Treat it as a
+   mechanism, not as the headline estimate.
 
 ### Sample decisions (decided 2026-11-28)
 
