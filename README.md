@@ -23,6 +23,10 @@ Status:
    looks like an international-profile gap. Caveats: caps is a 2026 snapshot (it includes caps earned
    after the valuation), and it is partly caused by being English (a bad control). Treat it as a
    mechanism, not as the headline estimate.
+   **Timing check (2023/24–2025/26 only, where the snapshot ≈ caps at valuation):** the discount there
+   is smaller and not significant even without caps (−4.3%, N = 941, CI ≈ −11% to +3%). Adding caps
+   still moves it toward zero (−2.6% → +1.8% on the same rows), and caps stay significant. The result is
+   consistent with the caps explanation but underpowered: three seasons can't settle it.
 
 ### Sample decisions (decided 2026-11-28)
 

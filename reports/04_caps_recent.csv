@@ -1,0 +1,10 @@
+,"R0: main, recent","R1: main, recent complete cases","R2: + log(caps+1), same rows","R3: + log(caps+1) + missing, recent"
+english,-0.044,-0.026,0.018,0.011
+english (se),(0.038),(0.038),(0.038),(0.038)
+log_caps,,,0.055***,0.049***
+log_caps (se),,,(0.016),(0.016)
+caps_missing,,,,-0.107
+caps_missing (se),,,,(0.121)
+English premium %,-4.3%,-2.6%,1.8%,1.1%
+N,941,899,899,941
+R²,0.744,0.737,0.741,0.750
