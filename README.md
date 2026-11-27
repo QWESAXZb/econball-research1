@@ -14,7 +14,10 @@ Status:
 3. `notebooks/03_build_panel.ipynb`: player-season panel ✔ (5,276 player-seasons, 1,959 players,
    2016–2025). Writes `data/clean/panel_player_season.csv`, which is git-ignored because it holds
    FPL-derived statistics. Re-run the notebook to create it.
-4. Next: decide the minimum-minutes rule and contemporaneous vs lagged performance, then estimate.
+4. `notebooks/04_regressions.ipynb`: estimates of the English premium ✔. **Main result:** English
+   players are valued **8.2% lower** (95% CI −13.4% to −2.7%, p = 0.004; N = 2,948) than comparable
+   non-English players. The discount holds in every robustness check (−6% to −14%). Tables are in
+   `reports/04_*.csv`, and the chart is `figures/04_english_premium_robustness.png`.
 
 ### Sample decisions (decided 2026-11-28)
 
@@ -22,6 +25,8 @@ Status:
 |---|---|
 | Who is a PL player | Has a Transfermarkt valuation recorded while at a club that **played PL games that season** (from `games`). Not `player_club_domestic_competition_id`, which is a fixed per-club label that wrongly tags ~30% of Championship-season valuations as GB1 |
 | Age | Aged 30 or under at the valuation date |
+| Playing time | At least **500 PL minutes** in the season, the same threshold for every player |
+| Performance timing | **This season's** performance (same season as the valuations) |
 | Who is English | `country_of_citizenship == "England"` (Transfermarkt's first-listed citizenship; birthplace ignored) |
 | Unit of observation | Player-season: average of that season's valuations (fall back to last valuation if averaging isn't possible) |
 | Seasons | **Main:** 2016/17–2025/26 (FPL coverage). **Robustness:** 2012/13 onward with Transfermarkt-only controls |
@@ -29,11 +34,13 @@ Status:
 
 Season = the year a season starts (Aug 2023–May 2024 → 2023).
 
-### Planned model (draft)
+### Model
 
 log(average market value) for player *i* in season *t* =
-English dummy + age + age² + performance (rating, minutes, goals + assists)
-+ position fixed effects + club fixed effects + season fixed effects + error
+English dummy + age + age² + performance (BPS per match, minutes, goals + assists per 90,
+clean sheets per 90) + position fixed effects + club fixed effects + season fixed effects + error
+
+Standard errors are clustered by player, because the same player appears in several seasons.
 
 - **age²** captures the rise-then-fall shape of value over a career.
 - **Position fixed effects** compare players only within their position, so defenders aren't
