@@ -11,13 +11,16 @@ Status:
 1. `notebooks/01_explore.ipynb`: data exploration ✔
 2. `notebooks/02_link_fpl.ipynb`: FPL ↔ Transfermarkt player linking ✔ (99.99% of FPL minutes linked;
    lookup tables in `data/clean/fpl_tm_*_map.csv`)
-3. Next: build the player-season panel (average valuation, BPS and other controls).
+3. `notebooks/03_build_panel.ipynb`: player-season panel ✔ (5,276 player-seasons, 1,959 players,
+   2016–2025). Writes `data/clean/panel_player_season.csv`, which is git-ignored because it holds
+   FPL-derived statistics. Re-run the notebook to create it.
+4. Next: decide the minimum-minutes rule and contemporaneous vs lagged performance, then estimate.
 
 ### Sample decisions (decided 2026-11-28)
 
 | Choice | Decision |
 |---|---|
-| Who is a PL player | Has at least one Transfermarkt valuation recorded while at a Premier League club (`player_club_domestic_competition_id == "GB1"`) |
+| Who is a PL player | Has a Transfermarkt valuation recorded while at a club that **played PL games that season** (from `games`). Not `player_club_domestic_competition_id`, which is a fixed per-club label that wrongly tags ~30% of Championship-season valuations as GB1 |
 | Age | Aged 30 or under at the valuation date |
 | Who is English | `country_of_citizenship == "England"` (Transfermarkt's first-listed citizenship; birthplace ignored) |
 | Unit of observation | Player-season: average of that season's valuations (fall back to last valuation if averaging isn't possible) |
