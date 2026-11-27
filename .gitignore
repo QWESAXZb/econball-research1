@@ -12,3 +12,6 @@ __pycache__/
 
 # Derived data containing FPL statistics (rebuild with notebooks/03_build_panel.ipynb)
 data/clean/panel_*.csv
+
+# Editor settings
+.idea/
