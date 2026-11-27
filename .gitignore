@@ -1,0 +1,11 @@
+# Raw data: large, re-downloadable (see README)
+data/raw/*
+!data/raw/.gitkeep
+
+# Python / Jupyter
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
