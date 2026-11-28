@@ -15,3 +15,6 @@ data/clean/panel_*.csv
 
 # Editor settings
 .idea/
+
+# Rendered video files (rebuild with video/build_study1_video.py)
+video/out/
