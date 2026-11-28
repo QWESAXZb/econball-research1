@@ -18,3 +18,4 @@ data/clean/panel_*.csv
 
 # Rendered video files (rebuild with video/build_study1_video.py)
 video/out/
+video/assets/
