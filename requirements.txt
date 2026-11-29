@@ -8,3 +8,5 @@ jupyter
 # video (video/build_study1_video.py; voiceover needs macOS `say`)
 imageio-ffmpeg
 pillow
+# report PDF (reports/build_pdf.py; needs Google Chrome)
+markdown

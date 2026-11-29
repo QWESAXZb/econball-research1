@@ -7,8 +7,9 @@ Econometric studies of football player market values.
 📄 **Read the report: [reports/study1_english_premium.md](reports/study1_english_premium.md)** ·
 [PDF version](reports/study1_english_premium.pdf)
 
-**Question:** Do English players carry a market-value premium on Transfermarkt after
-controlling for age, position, performance, club and season?
+**Question:** Do English players carry a premium after controlling for age, position, performance,
+club and season? Tested in two parts: **(A)** Transfermarkt valuations and **(B)** real transfer fees
+relative to valuation.
 
 Status:
 1. `notebooks/01_explore.ipynb`: data exploration ✔
@@ -30,6 +31,14 @@ Status:
    is smaller and not significant even without caps (−4.3%, N = 941, CI ≈ −11% to +3%). Adding caps
    still moves it toward zero (−2.6% → +1.8% on the same rows), and caps stay significant. The result is
    consistent with the caps explanation but underpowered: three seasons can't settle it.
+5. `notebooks/05_transfer_fees.ipynb`: **Part B, real transfer fees** ✔. Outcome: log(fee) − log(value
+   at transfer), for 1,009 paid transfers into PL clubs (2016–2026, 170 English). **Main result:** no
+   English premium (−1.0%, 95% CI −11.9% to +11.3%, p = 0.87; buying-club and season FE). The raw premium
+   (1.49× vs 1.28× valuation) comes from English players more often being bought from other PL clubs,
+   and those deals cost ~19% more relative to valuation for everyone. PL-rules test (same clubs in PL vs
+   Championship seasons): inconclusive. Tables in `reports/05_fee_*.csv`.
+
+Report PDF: rebuild with `.venv/bin/python reports/build_pdf.py` (needs Google Chrome).
 
 ### Sample decisions (decided 2026-11-28)
 
