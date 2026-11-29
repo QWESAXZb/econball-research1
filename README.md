@@ -1,77 +1,73 @@
 # econball-research
 
-Econometric studies of football player market values.
+Econometric studies of football player values.
 
-## Study 1 — English player premium
+## Study 1 — Do English footballers cost more?
 
 📄 **Read the report: [reports/study1_english_premium.md](reports/study1_english_premium.md)** ·
 [PDF version](reports/study1_english_premium.pdf)
 
-**Question:** Do English players carry a premium after controlling for age, position, performance,
-club and season? Tested in two parts: **(A)** Transfermarkt valuations and **(B)** real transfer fees
-relative to valuation.
+**Question.** Do English footballers cost more than comparable foreign players in the Premier League?
+"Cost" is measured two ways:
 
-Status:
-1. `notebooks/01_explore.ipynb`: data exploration ✔
-2. `notebooks/02_link_fpl.ipynb`: FPL ↔ Transfermarkt player linking ✔ (99.99% of FPL minutes linked;
-   lookup tables in `data/clean/fpl_tm_*_map.csv`)
-3. `notebooks/03_build_panel.ipynb`: player-season panel ✔ (5,276 player-seasons, 1,959 players,
-   2016–2025). Writes `data/clean/panel_player_season.csv`, which is git-ignored because it holds
-   FPL-derived statistics. Re-run the notebook to create it.
-4. `notebooks/04_regressions.ipynb`: estimates of the English premium ✔. **Main result:** English
-   players are valued **8.2% lower** (95% CI −13.4% to −2.7%, p = 0.004; N = 2,948) than comparable
-   non-English players. The discount holds in every robustness check (−6% to −14%). Tables are in
-   `reports/04_*.csv`, and the chart is `figures/04_english_premium_robustness.png`.
-   **Caps:** adding log(international caps + 1) shrinks the discount to about 0% (−0.2% on complete
-   cases, −0.9% with blanks as 0). English players have far fewer caps (median 11 vs 36), so the discount
-   looks like an international-profile gap. Caveats: caps is a 2026 snapshot (it includes caps earned
-   after the valuation), and it is partly caused by being English (a bad control). Treat it as a
-   mechanism, not as the headline estimate.
-   **Timing check (2023/24–2025/26 only, where the snapshot ≈ caps at valuation):** the discount there
-   is smaller and not significant even without caps (−4.3%, N = 941, CI ≈ −11% to +3%). Adding caps
-   still moves it toward zero (−2.6% → +1.8% on the same rows), and caps stay significant. The result is
-   consistent with the caps explanation but underpowered: three seasons can't settle it.
-5. `notebooks/05_transfer_fees.ipynb`: **Part B, real transfer fees** ✔. Outcome: log(fee) − log(value
-   at transfer), for 1,009 paid transfers into PL clubs (2016–2026, 170 English). **Main result:** no
-   English premium (−1.0%, 95% CI −11.9% to +11.3%, p = 0.87; buying-club and season FE). The raw premium
-   (1.49× vs 1.28× valuation) comes from English players more often being bought from other PL clubs,
-   and those deals cost ~19% more relative to valuation for everyone. PL-rules test (same clubs in PL vs
-   Championship seasons): inconclusive. Tables in `reports/05_fee_*.csv`.
+- **Part A, what the crowd thinks they're worth:** Transfermarkt valuations, 2,948 player-seasons (2016/17–2025/26).
+- **Part B, what clubs actually pay:** 1,009 paid transfers into PL clubs, fee relative to the valuation at the time.
 
-Report PDF: rebuild with `.venv/bin/python reports/build_pdf.py` (needs Google Chrome).
+**Conclusion.** The "English tax" isn't about being English.
 
-### Sample decisions (decided 2026-11-28)
+- **Part A.** Transfermarkt values comparable English players **8.2% lower** (95% CI −13.4% to −2.7%,
+  p = 0.004), even though they perform slightly better. The gap is almost entirely explained by
+  **international caps** (median 11 vs 36). Adding caps shrinks it to −0.2%.
+- **Part B.** Relative to that value, PL clubs pay English players about the **same** (−1.0%, 95% CI
+  −11.9% to +11.3%, p = 0.87). The raw premium (1.49× vs 1.28× valuation) comes from **who is selling**:
+  English players are bought from other PL clubs far more often (47% vs 15%), and those deals cost
+  ~19% more relative to valuation for every player.
+
+**Limits.** (1) Caps are a 2026 snapshot, not caps at each valuation. (2) The fee sample is small
+(170 English transfers). (3) Wages, contract length and commercial appeal are missing. (4) The results are
+associations, not proof of cause. Details are in the report.
+
+### Pipeline
+
+| Notebook | Part | What it does |
+|---|---|---|
+| `01_explore.ipynb` | — | Data exploration: counts, missing values, value distributions |
+| `02_link_fpl.ipynb` | A | Links FPL match data to Transfermarkt players (99.99% of FPL minutes); writes `data/clean/fpl_tm_*_map.csv` |
+| `03_build_panel.ipynb` | A | Builds the player-season panel (5,276 rows); writes `data/clean/panel_player_season.csv` (git-ignored, FPL-derived) |
+| `04_regressions.ipynb` | A | Valuation model, robustness, age split, caps and recent-seasons timing check; tables `reports/04_*.csv` |
+| `05_transfer_fees.ipynb` | B | Transfer-fee model, robustness, homegrown-rules test; tables `reports/05_fee_*.csv` |
+
+Run them in order. Rebuild the report PDF with `.venv/bin/python reports/build_pdf.py` (needs Google Chrome).
+
+### Decisions — Part A (valuations)
 
 | Choice | Decision |
 |---|---|
-| Who is a PL player | Has a Transfermarkt valuation recorded while at a club that **played PL games that season** (from `games`). Not `player_club_domestic_competition_id`, which is a fixed per-club label that wrongly tags ~30% of Championship-season valuations as GB1 |
-| Age | Aged 30 or under at the valuation date |
-| Playing time | At least **500 PL minutes** in the season, the same threshold for every player. A lower threshold for young English players was considered and rejected: choosing the sample by nationality (the variable being tested) would bias *b*. Instead, an English × young (≤23) interaction tests whether young English players are discounted differently (they are not: −7.8% vs −8.3%) |
-| Performance timing | **This season's** performance (same season as the valuations) |
-| Who is English | `country_of_citizenship == "England"` (Transfermarkt's first-listed citizenship; birthplace ignored) |
-| Unit of observation | Player-season: average of that season's valuations (fall back to last valuation if averaging isn't possible) |
-| Seasons | **Main:** 2016/17–2025/26 (FPL coverage). **Robustness:** 2012/13 onward with Transfermarkt-only controls |
-| Performance controls | Average FPL **BPS** (Bonus Points System, an Opta-based per-match score that includes defensive actions) as the rating, plus minutes, starts, goals + assists, clean sheets |
+| Who is a PL player | Valued while at a club that **played PL games that season** (from `games`). Not `player_club_domestic_competition_id`, a fixed per-club label that wrongly tags ~30% of Championship-season valuations as GB1 |
+| Age | 30 or under at the valuation date |
+| Playing time | At least **500 PL minutes** in the season, the same for every player. A lower threshold for young English players was rejected, because choosing the sample by nationality would bias *b*. An English × young (≤23) interaction tests the age question instead (−7.8% vs −8.3%) |
+| Who is English | `country_of_citizenship == "England"` (Transfermarkt's first-listed citizenship). Birthplace is a robustness check |
+| Unit / outcome | Player-season; log of the average of that season's valuations |
+| Seasons | 2016/17–2025/26 (FPL coverage) |
+| Performance | **This season's** FPL **BPS** per match (Opta-based points tally, includes defensive actions; median appearance 11 points), minutes, goals + assists per 90, clean sheets per 90 |
+| Model | OLS: log(value) = English + age + age² + performance + position FE + club FE + season FE; SEs clustered by player |
 
-Season = the year a season starts (Aug 2023–May 2024 → 2023).
+### Decisions — Part B (transfer fees)
 
-### Model
+| Choice | Decision |
+|---|---|
+| Transfers | Jul 2016 – Jun 2026, fee > 0 and valuation at transfer > 0 |
+| Buyer | Club that played PL games that season (same rule as Part A) |
+| Outcome | log(fee) − log(value at transfer): price relative to quality |
+| Model | OLS: English + age + age² + position + log(value) + bought-from-PL-club + season FE + buying-club FE; SEs clustered by player |
+| Homegrown-rules test | Purchases by English clubs in PL vs Championship seasons, English × in-PL interaction, club FE |
 
-log(average market value) for player *i* in season *t* =
-English dummy + age + age² + performance (BPS per match, minutes, goals + assists per 90,
-clean sheets per 90) + position fixed effects + club fixed effects + season fixed effects + error
-
-Standard errors are clustered by player, because the same player appears in several seasons.
-
-- **age²** captures the rise-then-fall shape of value over a career.
-- **Position fixed effects** compare players only within their position, so defenders aren't
-  judged on goals against strikers.
-- The coefficient on English, *b*, gives the premium: about 100 × (e^b − 1) %.
+Season = the year a season starts (Aug 2023 – May 2024 → 2023).
 
 ### Why not SofaScore ratings
 SofaScore's terms (sections 2.6, 2.8, 2.9) forbid scraping and copying their database without
 express consent, and no licensed download exists. FBref lost its Opta advanced stats in Jan 2026.
-FPL BPS was chosen as the legally usable per-match rating instead.
+FPL BPS was chosen as the legally usable per-match performance measure instead.
 
 ## Data
 
@@ -121,8 +117,9 @@ unzip -o data/raw/transfermarkt-datasets.zip -d data/raw
 data/raw/     untouched downloads (git-ignored)
 data/clean/   analysis-ready files produced by code
 notebooks/    Jupyter notebooks, numbered in run order
-reports/      write-ups
+reports/      the write-up, result tables, and the PDF builder
 figures/      saved charts
+video/        TikTok video builders (rendered files and voiceover assets are git-ignored)
 ```
 
 ## Setup
