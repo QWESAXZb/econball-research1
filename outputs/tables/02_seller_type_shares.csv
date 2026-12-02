@@ -1,0 +1,11 @@
+league,group,same league,other top five,outside top five,transfers,flag
+Premier League,English,0.471,0.035,0.494,170,
+Premier League,non-English,0.153,0.389,0.459,839,
+La Liga,English,0.0,1.0,0.0,4,n < 30
+La Liga,non-English,0.265,0.222,0.513,657,
+Serie A,English,0.0,0.75,0.25,12,n < 30
+Serie A,non-English,0.291,0.165,0.544,1090,
+Bundesliga,English,0.0,0.5,0.5,6,n < 30
+Bundesliga,non-English,0.223,0.191,0.587,745,
+Ligue 1,English,0.0,0.286,0.714,7,n < 30
+Ligue 1,non-English,0.209,0.19,0.601,764,

@@ -1,110 +1,90 @@
-# econball-research
+# Are English footballers overpriced?
 
-Econometric studies of football player values.
+An econometric study of transfer fees and Transfermarkt valuations in Europe's top five leagues,
+2016/17–2025/26.
 
-## Study 1 — Do English footballers cost more?
+📄 **Results in plain English: [RESULTS.md](RESULTS.md)**
 
-📄 **Read the report: [reports/study1_english_premium.md](reports/study1_english_premium.md)** ·
-[PDF version](reports/study1_english_premium.pdf)
+## Question
 
-**Question.** Do English footballers cost more than comparable foreign players in the Premier League?
-"Cost" is measured two ways:
+English players are widely thought to cost more than comparable foreign players. This project tests that
+claim two ways:
 
-- **Part A, what the crowd thinks they're worth:** Transfermarkt valuations, 2,948 player-seasons (2016/17–2025/26).
-- **Part B, what clubs actually pay:** 1,009 paid transfers into PL clubs, fee relative to the valuation at the time.
+1. **Fees.** Do clubs in the Premier League, La Liga, Serie A, Bundesliga and Ligue 1 pay more for English
+   players relative to their market value? And is any premium about **nationality**, the **league** (a
+   Premier League buyer), or the **seller** (a club in the same league)?
+2. **Valuations.** Is the Transfermarkt value of an English player under 30 higher than that of a foreign
+   player **with the same playing record** at the same club?
 
-**Conclusion.** The "English tax" isn't about being English.
+**Answer in short:** English players look expensive on both measures, but because of where they play, not
+their nationality. Within the same league or club, the English premium is about zero, including for young,
+unproven players. Details are in [RESULTS.md](RESULTS.md).
 
-- **Part A.** Transfermarkt values comparable English players **8.2% lower** (95% CI −13.4% to −2.7%,
-  p = 0.004), even though they perform slightly better. The gap is almost entirely explained by
-  **international caps** (median 11 vs 36). Adding caps shrinks it to −0.2%.
-- **Part B.** Relative to that value, PL clubs pay English players about the **same** (−1.0%, 95% CI
-  −11.9% to +11.3%, p = 0.87). The raw premium (1.49× vs 1.28× valuation) comes from **who is selling**:
-  English players are bought from other PL clubs far more often (47% vs 15%), and those deals cost
-  ~19% more relative to valuation for every player.
+Reference: Bell, A. R., Brooks, C. & Brooks, R. (2024). Are English football players overvalued?
+*Applied Economics* 56(21), 2568–2584.
 
-**Limits.** (1) Caps are a 2026 snapshot, not caps at each valuation. (2) The fee sample is small
-(170 English transfers). (3) Wages, contract length and commercial appeal are missing. (4) The results are
-associations, not proof of cause. Details are in the report.
+## Pipeline
 
-### Pipeline
+Run the notebooks in order (each runs start to finish on a fresh kernel):
 
-| Notebook | Part | What it does |
-|---|---|---|
-| `01_explore.ipynb` | — | Data exploration: counts, missing values, value distributions |
-| `02_link_fpl.ipynb` | A | Links FPL match data to Transfermarkt players (99.99% of FPL minutes); writes `data/clean/fpl_tm_*_map.csv` |
-| `03_build_panel.ipynb` | A | Builds the player-season panel (5,276 rows); writes `data/clean/panel_player_season.csv` (git-ignored, FPL-derived) |
-| `04_regressions.ipynb` | A | Valuation model, robustness, age split, caps and recent-seasons timing check; tables `reports/04_*.csv` |
-| `05_transfer_fees.ipynb` | B | Transfer-fee model, robustness, homegrown-rules test; tables `reports/05_fee_*.csv` |
+| Notebook | What it does |
+|---|---|
+| `01_build_transfers.ipynb` | Club–league–season table from matches played; transfer sample; variables; sanity checks; writes `data/clean/top5_transfers.csv` |
+| `02_descriptives.ipynb` | Raw overpay and seller mix by buying league, English vs non-English |
+| `03_main_models.ipynb` | Step-by-step fee regressions, league effect, same-league seller premium by league |
+| `04_home_premium.ipynb` | Home-player fee premium (citizenship = buying league's country) in each league |
+| `05_fee_robustness.ipynb` | Alternative samples and controls, by position, PL and non-PL buyers |
+| `06_valuation_premium.ipynb` | Valuations: English vs foreign players under 30 with the same record up to the valuation date; age and experience splits; home test; Ngumoha and Dowman vs the model |
 
-Run them in order. Rebuild the report PDF with `.venv/bin/python reports/build_pdf.py` (needs Google Chrome).
+`notebooks/helpers.py` holds the shared paths, league list and regression helper. Every table is saved to
+`outputs/tables/` and every chart to `outputs/figures/`, prefixed with its notebook number.
 
-### Decisions — Part A (valuations)
+## Decisions
 
 | Choice | Decision |
 |---|---|
-| Who is a PL player | Valued while at a club that **played PL games that season** (from `games`). Not `player_club_domestic_competition_id`, a fixed per-club label that wrongly tags ~30% of Championship-season valuations as GB1 |
-| Age | 30 or under at the valuation date |
-| Playing time | At least **500 PL minutes** in the season, the same for every player. A lower threshold for young English players was rejected, because choosing the sample by nationality would bias *b*. An English × young (≤23) interaction tests the age question instead (−7.8% vs −8.3%) |
-| Who is English | `country_of_citizenship == "England"` (Transfermarkt's first-listed citizenship). Birthplace is a robustness check |
-| Unit / outcome | Player-season; log of the average of that season's valuations |
-| Seasons | 2016/17–2025/26 (FPL coverage) |
-| Performance | **This season's** FPL **BPS** per match (Opta-based points tally, includes defensive actions; median appearance 11 points), minutes, goals + assists per 90, clean sheets per 90 |
-| Model | OLS: log(value) = English + age + age² + performance + position FE + club FE + season FE; SEs clustered by player |
+| Top five leagues | Transfermarkt IDs `GB1`, `ES1`, `IT1`, `L1`, `FR1`, checked against `competitions.csv` |
+| A club's league | From the **domestic league matches it played that season** (`games.csv`), not Transfermarkt's fixed per-club label, which stays the same after promotion or relegation. Clubs in no top-five league that season, including second divisions, are "outside top five" |
+| Season | July–June, labelled by start year (a January 2024 transfer belongs to 2023) |
+| English | `country_of_citizenship == "England"` (Transfermarkt's first-listed citizenship) |
+| Home national | Citizenship matches the league's country: England–GB1, Spain–ES1, Italy–IT1, Germany–L1, France–FR1 |
+| Small cells | Cells with fewer than 30 observations are flagged and not interpreted |
+| Standard errors | Clustered by player in every model; effects shown as 100 × (e^b − 1)% |
 
-### Decisions — Part B (transfer fees)
+**Fees (notebooks 01–05)**
 
 | Choice | Decision |
 |---|---|
-| Transfers | Jul 2016 – Jun 2026, fee > 0 and valuation at transfer > 0 |
-| Buyer | Club that played PL games that season (same rule as Part A) |
-| Outcome | log(fee) − log(value at transfer): price relative to quality |
-| Model | OLS: English + age + age² + position + log(value) + bought-from-PL-club + season FE + buying-club FE; SEs clustered by player |
-| Homegrown-rules test | Purchases by English clubs in PL vs Championship seasons, English × in-PL interaction, club FE |
+| Sample | Transfers 1 Jul 2016 – 30 Jun 2026; buyer in a top-five league that season; fee > 0; value at transfer > 0; birth date and position known. **4,294 transfers, 3,075 players, 199 English** |
+| Outcome | Overpay = log(fee) − log(market value at transfer) |
+| Seller type | Seller's league in the same season: same league / other top-five league / outside top five |
+| Main model | English + age + age² + position + seller type + log(value) + season FE + buying-club FE |
+| League effect | Buying-club FE absorb the league (no club moves between top-five leagues), so the league effect comes from a variant with a PL-buyer dummy instead of club FE (notebook 03) |
+| Loans | No loan marker exists in the data. Robustness drops fees below 5% of value as a proxy |
 
-Season = the year a season starts (Aug 2023 – May 2024 → 2023).
+**Valuations (notebook 06)**
 
-### Why not SofaScore ratings
-SofaScore's terms (sections 2.6, 2.8, 2.9) forbid scraping and copying their database without
-express consent, and no licensed download exists. FBref lost its Opta advanced stats in Jan 2026.
-FPL BPS was chosen as the legally usable per-match performance measure instead.
+| Choice | Decision |
+|---|---|
+| Sample | Every valuation 1 Jul 2016 – 30 Jun 2026 of a player **under 30** at a big-five club that season; **no minimum minutes**. **72,657 valuations, 9,440 players, 670 English** |
+| Playing record | Up to each valuation date, from `appearances.csv` (covered competitions since July 2012): log career minutes; log minutes, appearances and G+A per 90 in the last 12 months; under-90-minutes dummy |
+| Main model | log(value) on English + age + age² + record + position + season FE + club FE |
 
 ## Data
 
 | | |
 |---|---|
-| Source | Transfermarkt datasets by dcaribou — https://github.com/dcaribou/transfermarkt-datasets |
+| Source | Transfermarkt datasets by dcaribou: https://github.com/dcaribou/transfermarkt-datasets (also on Kaggle as "player-scores", from the same pipeline) |
 | Download URL | https://pub-e682421888d945d684bcae8890b0ec20.r2.dev/data/transfermarkt-datasets.zip |
 | Downloaded | 2026-11-27 |
 | Archive file dates | 2026-09-05 |
 | SHA-256 of zip | `ae2270f7820e09329c423a12562f4494e237d0dc1a4624cff21df050e79d5a18` |
 | Licence | CC0-1.0 (dataset repo); underlying data scraped from transfermarkt.co.uk |
 
-**Coverage caveat:** the upstream pipeline was paused in mid-July 2026. Valuations run
-to about 2026-06-12 and appearances to 2026-06-28. The 2026/27 season is not covered.
+**Coverage caveat:** the upstream pipeline stopped in mid-July 2026. Valuations run to about 2026-06-12
+and appearances to 2026-06-28. The 2026/27 season is not covered.
 
-### Fantasy Premier League match data
-
-| | |
-|---|---|
-| Source | FPL Historical Dataset by Vaastav Anand — https://github.com/vaastav/Fantasy-Premier-League |
-| Files | `data/<season>/gws/merged_gw.csv`, `data/<season>/players_raw.csv` for 2016-17 … 2025-26, plus `data/master_team_list.csv` |
-| Downloaded | 2026-11-28, into `data/raw/fpl/<season>/` |
-| Licence | Repo code is MIT. The author notes the data itself belongs to fantasy.premierleague.com and understat.com. Used here for non-commercial research. Raw files are not redistributed. |
-
-Cite as: Anand, V. *FPL Historical Dataset*. https://github.com/vaastav/Fantasy-Premier-League
-
-To re-download one season (repeat for each):
-
-```bash
-B=https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/master/data
-mkdir -p data/raw/fpl/2023-24
-curl -L -o data/raw/fpl/2023-24/merged_gw.csv $B/2023-24/gws/merged_gw.csv
-curl -L -o data/raw/fpl/2023-24/players_raw.csv $B/2023-24/players_raw.csv
-```
-
-Raw files live in `data/raw/` and are **not** tracked in git because of their size.
-To rebuild them:
+Raw files are not tracked in git because of their size. To rebuild them:
 
 ```bash
 curl -L -o data/raw/transfermarkt-datasets.zip https://pub-e682421888d945d684bcae8890b0ec20.r2.dev/data/transfermarkt-datasets.zip
@@ -114,12 +94,12 @@ unzip -o data/raw/transfermarkt-datasets.zip -d data/raw
 ## Layout
 
 ```
-data/raw/     untouched downloads (git-ignored)
-data/clean/   analysis-ready files produced by code
-notebooks/    Jupyter notebooks, numbered in run order
-reports/      the write-up, result tables, and the PDF builder
-figures/      saved charts
-video/        TikTok video builders (rendered files and voiceover assets are git-ignored)
+data/raw/          untouched downloads (git-ignored)
+data/clean/        analysis-ready transfer table produced by notebook 01
+notebooks/         notebooks 01-06, run in order, plus helpers.py
+outputs/tables/    every result table, prefixed with its notebook number
+outputs/figures/   every chart, prefixed with its notebook number
+RESULTS.md         results in plain English
 ```
 
 ## Setup

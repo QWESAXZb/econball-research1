@@ -1,0 +1,16 @@
+league,seller_type,size,median,median_fee_over_value
+Premier League,outside top five,469,0.38,1.46
+Premier League,other top five,332,0.18,1.2
+Premier League,same league,208,0.3,1.36
+La Liga,outside top five,337,0.0,1.0
+La Liga,other top five,150,0.0,1.0
+La Liga,same league,174,-0.22,0.8
+Serie A,outside top five,596,0.18,1.2
+Serie A,other top five,189,-0.02,0.98
+Serie A,same league,317,0.09,1.09
+Bundesliga,outside top five,440,0.0,1.0
+Bundesliga,other top five,145,0.0,1.0
+Bundesliga,same league,166,-0.2,0.82
+Ligue 1,outside top five,464,0.22,1.25
+Ligue 1,other top five,147,-0.04,0.96
+Ligue 1,same league,160,0.0,1.0

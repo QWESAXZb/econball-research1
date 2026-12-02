@@ -1,0 +1,7 @@
+buying_league,English,non-English,All,home nationals,English < 30?
+Premier League,170,839,1009,170,
+La Liga,4,657,661,238,FLAG: too few
+Serie A,12,1090,1102,256,FLAG: too few
+Bundesliga,6,745,751,207,FLAG: too few
+Ligue 1,7,764,771,178,FLAG: too few
+All,199,4095,4294,1049,

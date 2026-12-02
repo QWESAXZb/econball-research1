@@ -10,12 +10,8 @@ __pycache__/
 # macOS
 .DS_Store
 
-# Derived data containing FPL statistics (rebuild with notebooks/03_build_panel.ipynb)
-data/clean/panel_*.csv
-
 # Editor settings
 .idea/
 
-# Rendered video files (rebuild with video/build_study1_video.py)
-video/out/
-video/assets/
+# Copyrighted reference papers: keep locally, do not redistribute
+references/

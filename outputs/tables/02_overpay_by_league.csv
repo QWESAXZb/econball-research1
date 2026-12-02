@@ -1,0 +1,13 @@
+,group,transfers,median_overpay,mean_overpay,median_fee_over_value,geo_mean_fee_over_value,share_same_league_seller,flag
+Premier League,English,170,0.397,0.417,1.487,1.517,0.471,
+Premier League,non-English,839,0.247,0.331,1.28,1.392,0.153,
+La Liga,English,4,-0.319,-0.649,0.727,0.522,0.0,n < 30: do not interpret
+La Liga,non-English,657,0.0,-0.098,1.0,0.907,0.265,
+Serie A,English,12,-0.015,-0.132,0.985,0.877,0.0,n < 30: do not interpret
+Serie A,non-English,1090,0.111,0.196,1.117,1.217,0.291,
+Bundesliga,English,6,0.443,0.445,1.558,1.561,0.0,n < 30: do not interpret
+Bundesliga,non-English,745,0.0,-0.063,1.0,0.939,0.223,
+Ligue 1,English,7,0.231,0.293,1.259,1.341,0.0,n < 30: do not interpret
+Ligue 1,non-English,764,0.121,0.189,1.129,1.208,0.209,
+All five leagues,English,199,0.344,0.359,1.411,1.431,0.402,
+All five leagues,non-English,4095,0.092,0.128,1.096,1.137,0.231,
